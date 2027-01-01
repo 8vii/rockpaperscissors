@@ -5,6 +5,7 @@ print('ROCK, PAPER, SCISSORS')
 wins = 0
 losses = 0
 ties = 0
+score= 0
 
 while True:
     print('%s Wins, %s Losses, %s Ties' % (wins, losses, ties))
@@ -37,6 +38,21 @@ while True:
         print('PAPER')
         computer_move = 'p'
 
+    if losses == 5:
+              
+        print("You've lost five times! Try again?")
+        print ("Yes", "No")
+        player_input = input('>')
+        if player_input == 'Y' or player_input == 'y':
+            wins = 0
+            ties = 0
+            losses = 0
+            continue
+        elif player_input == 'n' or player_input == 'N': 
+            print("See you next time..")
+            break
+        
+    
     if player_input == computer_move:
         print('Tie!')
         ties = ties + 1
@@ -59,3 +75,6 @@ while True:
         print('You Lost!')
         losses = losses + 1
 
+   
+  
+  
