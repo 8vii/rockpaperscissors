@@ -7,12 +7,20 @@ losses = 0
 ties = 0
 score= 0
 
+
+
+
+
+
+
 while True:
+    print('========================================================')
     print('%s Wins, %s Losses, %s Ties' % (wins, losses, ties))
+    print('========================================================')
     while True:
-        print('Make your move! - Rock, Paper, Scissors, or Quit')
+        print('Make your move! - [R]ock, [P]aper, [S]cissors, or [Q]uit\n')
         print('Score: ' + str(wins * 100))
-        player_input = input('>')
+        player_input = input('>').strip().lower()
         if player_input == 'q':
             sys.exit()
         if player_input == 'r' or player_input == 'p' or player_input == 's':
@@ -30,50 +38,41 @@ while True:
     move_number = random.randint(1, 3)
     if move_number == 1:
         computer_move = 'r'
-        print('ROCK')
+        print('[ROCK]')
     elif move_number == 2:
         computer_move = 's'
-        print('SCISSORS')
+        print('[SCISSORS]')
     elif move_number == 3:
-        print('PAPER')
+        print('[PAPER]')
         computer_move = 'p'
 
     if losses == 5:
               
         print("You've lost five times! Try again?")
-        print ("Yes", "No")
+        print ("Y", "N")
         player_input = input('>')
-        if player_input == 'Y' or player_input == 'y':
+        if player_input == 'y':
             wins = 0
             ties = 0
             losses = 0
             continue
-        elif player_input == 'n' or player_input == 'N': 
+        elif player_input == 'n': 
             print("See you next time..")
             break
         
     
-    if player_input == computer_move:
-        print('Tie!')
-        ties = ties + 1
-    elif player_input == 'r' and computer_move == 's':
-        print('You won!')
-        wins = wins + 1
-    elif player_input == 'p' and computer_move == 'r':
-        print('You won!')
-        wins  = wins + 1
-    elif player_input == 's' and computer_move == 'p':
-        print('You won!')
-        wins = wins + 1
-    elif player_input == 'r' and computer_move == 'p':
-        print('You Lost!')
-        losses = losses + 1
-    elif player_input == 'p' and computer_move == 's':
-        print('You Lost!')
-        losses = losses + 1
-    elif player_input == 's' and computer_move == 'r':
-        print('You Lost!')
-        losses = losses + 1
+    beats = {'r': 's', 'p': 'r', 's': 'p'}
+    if player_input not in beats:
+        print("Invalid move! Enter: r, p, or s")
+    elif player_input == computer_move:
+        print('***Tie!***')
+        ties += 1
+    elif beats[player_input] == computer_move:
+        print('***You win!***')
+        wins += 1
+    else:
+        print('***You lost..***')
+        losses += 1
 
    
   
