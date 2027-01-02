@@ -29,21 +29,21 @@ while True:
         
 
     if player_input == 'r':
-        print('Rock vs..')
+        print('Rock vs..\n')
     elif player_input == 's':
-        print('Scissors vs..')
+        print('Scissors vs..\n')
     elif player_input == 'p':
-        print('Paper vs..')
+        print('Paper vs..\n')
 
     move_number = random.randint(1, 3)
     if move_number == 1:
         computer_move = 'r'
-        print('[ROCK]')
+        print('[ROCK]\n')
     elif move_number == 2:
         computer_move = 's'
-        print('[SCISSORS]')
+        print('[SCISSORS]\n')
     elif move_number == 3:
-        print('[PAPER]')
+        print('[PAPER]\n')
         computer_move = 'p'
 
     if losses == 5:
